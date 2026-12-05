@@ -7,6 +7,7 @@
             "cwd": "${workspaceFolder}",
             "mainClass": "com.induztek.eureka.EurekaApplication",
             "projectName": "eureka",
+            "vmArgs": "-Xms64m -Xmx192m",
             "args": "",
             "envFile": "${workspaceFolder}/.env"
         },
@@ -17,6 +18,7 @@
             "cwd": "${workspaceFolder}",
             "mainClass": "com.induztek.auth.AuthApplication",
             "projectName": "auth",
+            "vmArgs": "-Xms64m -Xmx320m",
             "args": "",
             "envFile": "${workspaceFolder}/.env"
         },
@@ -27,6 +29,7 @@
             "cwd": "${workspaceFolder}",
             "mainClass": "com.induztek.usuarios.UsuariosApplication",
             "projectName": "usuarios",
+            "vmArgs": "-Xms64m -Xmx320m",
             "args": "",
             "envFile": "${workspaceFolder}/.env"
         },
@@ -37,6 +40,7 @@
             "cwd": "${workspaceFolder}",
             "mainClass": "com.induztek.empresas.EmpresasApplication",
             "projectName": "empresas",
+            "vmArgs": "-Xms64m -Xmx256m",
             "args": "",
             "envFile": "${workspaceFolder}/.env"
         },
@@ -47,6 +51,7 @@
             "cwd": "${workspaceFolder}",
             "mainClass": "com.induztek.equipos.EquiposApplication",
             "projectName": "equipos",
+            "vmArgs": "-Xms64m -Xmx320m",
             "args": "",
             "envFile": "${workspaceFolder}/.env"
         },
@@ -57,6 +62,7 @@
             "cwd": "${workspaceFolder}",
             "mainClass": "com.induztek.protocolos.ProtocolosApplication",
             "projectName": "protocolos",
+            "vmArgs": "-Xms64m -Xmx256m",
             "args": "",
             "envFile": "${workspaceFolder}/.env"
         },
@@ -67,6 +73,7 @@
             "cwd": "${workspaceFolder}",
             "mainClass": "com.induztek.instrumentos.InstrumentosApplication",
             "projectName": "instrumentos",
+            "vmArgs": "-Xms64m -Xmx256m",
             "args": "",
             "envFile": "${workspaceFolder}/.env"
         },
@@ -77,6 +84,7 @@
             "cwd": "${workspaceFolder}",
             "mainClass": "com.induztek.gateway.GatewayApplication",
             "projectName": "gateway",
+            "vmArgs": "-Xms64m -Xmx256m",
             "args": "",
             "envFile": "${workspaceFolder}/.env"
         }

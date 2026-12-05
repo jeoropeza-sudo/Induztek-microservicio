@@ -40,4 +40,17 @@ class EmpresasApplicationTests {
 
 		assertTrue(empresaRepository.existsByNombreIgnoreCase(nombre));
 	}
+
+	@Test
+	void cargaEmpresasClienteDelAnexoEnLosIdsVinculadosDesdeUsuarios() {
+		assertTrue(empresaRepository.findById(4L)
+				.filter(empresa -> "Envasadora del Pacífico S.A.".equals(empresa.getNombre()))
+				.isPresent());
+		assertTrue(empresaRepository.findById(7L)
+				.filter(empresa -> "Clínica Los Aromos Ltda.".equals(empresa.getNombre()))
+				.isPresent());
+		assertTrue(empresaRepository.findById(6L)
+				.filter(empresa -> "Minera Cerro Alto SpA".equals(empresa.getNombre()))
+				.isPresent());
+	}
 }

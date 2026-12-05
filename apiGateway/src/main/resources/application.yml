@@ -8,6 +8,23 @@ spring:
   application:
     name: api-gateway
 
+springdoc:
+  swagger-ui:
+    urls:
+      - name: Autenticación
+        url: /v3/api-docs/auth
+      - name: Usuarios y roles
+        url: /v3/api-docs/usuarios
+      - name: Empresas
+        url: /v3/api-docs/empresas
+      - name: Equipos, instalaciones y visitas
+        url: /v3/api-docs/equipos
+      - name: Instrumentos
+        url: /v3/api-docs/instrumentos
+      - name: Protocolos
+        url: /v3/api-docs/protocolos
+    urls-primary-name: Usuarios y roles
+
   cloud:
     gateway:
       server:
@@ -63,6 +80,48 @@ spring:
               uri: lb://PROTOCOLOS
               predicates:
                 - Path=/api/protocolos,/api/protocolos/**
+
+            - id: docs-auth
+              uri: lb://AUTH
+              predicates:
+                - Path=/v3/api-docs/auth
+              filters:
+                - RewritePath=/v3/api-docs/auth, /v3/api-docs
+
+            - id: docs-usuarios
+              uri: lb://USUARIOS
+              predicates:
+                - Path=/v3/api-docs/usuarios
+              filters:
+                - RewritePath=/v3/api-docs/usuarios, /v3/api-docs
+
+            - id: docs-empresas
+              uri: lb://EMPRESAS
+              predicates:
+                - Path=/v3/api-docs/empresas
+              filters:
+                - RewritePath=/v3/api-docs/empresas, /v3/api-docs
+
+            - id: docs-equipos
+              uri: lb://EQUIPOS
+              predicates:
+                - Path=/v3/api-docs/equipos
+              filters:
+                - RewritePath=/v3/api-docs/equipos, /v3/api-docs
+
+            - id: docs-instrumentos
+              uri: lb://INSTRUMENTOS
+              predicates:
+                - Path=/v3/api-docs/instrumentos
+              filters:
+                - RewritePath=/v3/api-docs/instrumentos, /v3/api-docs
+
+            - id: docs-protocolos
+              uri: lb://PROTOCOLOS
+              predicates:
+                - Path=/v3/api-docs/protocolos
+              filters:
+                - RewritePath=/v3/api-docs/protocolos, /v3/api-docs
 
 eureka:
   client:

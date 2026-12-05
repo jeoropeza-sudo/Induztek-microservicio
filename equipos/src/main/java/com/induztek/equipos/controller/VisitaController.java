@@ -7,6 +7,9 @@ import com.induztek.equipos.model.VisitaEquipo;
 import com.induztek.equipos.service.ComprobanteService;
 import com.induztek.equipos.service.VisitaService;
 import jakarta.validation.Valid;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.HttpStatus;
@@ -31,12 +34,15 @@ import java.util.List;
 @RestController
 @RequestMapping("/api/visitas")
 @RequiredArgsConstructor
+@Tag(name = "Visitas", description = "Planificación y cierre de visitas técnicas, recepción y comprobantes")
+@SecurityRequirement(name = "bearerAuth")
 public class VisitaController {
 
     private final VisitaService service;
     private final ComprobanteService comprobanteService;
 
     @GetMapping
+    @Operation(summary = "Listar visitas", description = "Filtra visitas opcionalmente por instalación, técnico o estado.")
     public List<Visita> listar(
             @RequestParam(required = false) Long instalacion,
             @RequestParam(required = false) Long tecnico,
@@ -46,6 +52,7 @@ public class VisitaController {
     }
 
     @GetMapping("/fecha")
+    @Operation(summary = "Listar visitas por fecha", description = "Filtra visitas por un rango de fechas ISO (AAAA-MM-DD).")
     public List<Visita> listarPorFecha(
             @RequestParam(required = false)
             @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate desde,
@@ -56,23 +63,27 @@ public class VisitaController {
     }
 
     @GetMapping("/{id}")
+    @Operation(summary = "Consultar visita")
     public Visita obtener(@PathVariable Long id) {
         return service.obtener(id);
     }
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
+    @Operation(summary = "Crear visita")
     public Visita crear(@Valid @RequestBody Visita datos) {
         return service.crear(datos);
     }
 
     @PutMapping("/{id}")
+    @Operation(summary = "Actualizar visita")
     public Visita actualizar(@PathVariable Long id, @Valid @RequestBody Visita datos) {
         return service.actualizar(id, datos);
     }
 
     @PostMapping("/{id}/equipos")
     @ResponseStatus(HttpStatus.CREATED)
+    @Operation(summary = "Agregar equipo a visita")
     public VisitaEquipo agregarEquipo(
             @PathVariable Long id,
             @Valid @RequestBody AgregarEquipoVisitaRequest datos
@@ -81,12 +92,14 @@ public class VisitaController {
     }
 
     @GetMapping("/{id}/equipos")
+    @Operation(summary = "Listar equipos de visita")
     public List<VisitaEquipo> equipos(@PathVariable Long id) {
         return service.equipos(id);
     }
 
     @DeleteMapping("/{id}/equipos/{idEquipo}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
+    @Operation(summary = "Retirar equipo de visita")
     public void retirarEquipo(
             @PathVariable Long id,
             @PathVariable Long idEquipo
@@ -95,6 +108,7 @@ public class VisitaController {
     }
 
     @PatchMapping("/{id}/equipos/{idEquipo}/estado")
+    @Operation(summary = "Cambiar estado del equipo en visita")
     public VisitaEquipo cambiarEstadoEquipo(
             @PathVariable Long id,
             @PathVariable Long idEquipo,
@@ -104,16 +118,19 @@ public class VisitaController {
     }
 
     @PatchMapping("/{id}/cerrar")
+    @Operation(summary = "Cerrar visita", description = "Cierra una visita cuando se han completado sus actividades requeridas.")
     public Visita cerrar(@PathVariable Long id) {
         return service.cerrar(id);
     }
 
     @PostMapping("/{id}/recepcion")
+    @Operation(summary = "Registrar recepción de visita")
     public Visita registrarRecepcion(@PathVariable Long id, @Valid @RequestBody DatosRecepcion datos) {
         return service.registrarRecepcion(id, datos);
     }
 
     @GetMapping("/{id}/comprobante.pdf")
+    @Operation(summary = "Descargar comprobante PDF", description = "Genera el comprobante PDF de la visita.")
     public ResponseEntity<byte[]> comprobante(@PathVariable Long id) {
         byte[] pdf = comprobanteService.generar(id);
         return ResponseEntity.ok()
@@ -123,6 +140,7 @@ public class VisitaController {
     }
 
     @PatchMapping("/{id}/registrar")
+    @Operation(summary = "Registrar visita", description = "Marca la visita como registrada en terreno.")
     public Visita registrar(@PathVariable Long id) {
         return service.registrar(id);
     }

@@ -7,6 +7,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.transaction.annotation.Transactional;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 @SpringBootTest(properties = {
@@ -42,5 +43,28 @@ class UsuariosApplicationTests {
 		usuarioRepository.save(usuario);
 
 		assertTrue(usuarioRepository.existsByRut(rut));
+	}
+
+	@Test
+	void cargaUsuariosClienteDelAnexoConEmpresaYRutCorrectos() {
+		var usuarios = usuarioRepository.findAll();
+		var marcela = usuarios.stream()
+				.filter(usuario -> "mfuentes@envpacifico.ejemplo".equals(usuario.getCorreo()))
+				.findFirst()
+				.orElseThrow();
+		var tomas = usuarios.stream()
+				.filter(usuario -> "tleiva@losaromos.ejemplo".equals(usuario.getCorreo()))
+				.findFirst()
+				.orElseThrow();
+		var patricio = usuarios.stream()
+				.filter(usuario -> "pnavarro@cerroalto.ejemplo".equals(usuario.getCorreo()))
+				.findFirst()
+				.orElseThrow();
+
+		assertEquals("14.226.791-8", marcela.getRut());
+		assertEquals(2L, marcela.getRolId());
+		assertEquals(4L, marcela.getEmpresaId());
+		assertEquals(7L, tomas.getEmpresaId());
+		assertEquals(6L, patricio.getEmpresaId());
 	}
 }

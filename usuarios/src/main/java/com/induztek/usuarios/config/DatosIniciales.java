@@ -36,6 +36,28 @@ public class DatosIniciales implements CommandLineRunner {
                     usuario("Jefatura", "Técnica", "18234567-2", "jefatura@gmail.com", "+56988889999", 1L, 4L)
             ));
         }
+        List.of(
+                usuario("Matías", "Godoy Herrera", "17.284.519-3", "mgodoy@induztek.ejemplo", "+56900000000", 1L, 1L),
+                usuario("Javiera", "Tapia Muñoz", "19.412.087-7", "jtapia@induztek.ejemplo", "+56900000000", 1L, 1L),
+                usuario("Carlos", "Rondón Pérez", "26.104.583-4", "crondon@induztek.ejemplo", "+56900000000", 1L, 1L),
+                usuario("Diego", "Valenzuela Ríos", "20.137.648-3", "dvalenzuela@induztek.ejemplo", "+56900000000", 1L, 1L),
+                usuario("Andrea", "Contreras Silva", "15.906.334-8", "acontreras@induztek.ejemplo", "+56900000000", 1L, 3L),
+                usuario("Sebastián", "Morales Gutiérrez", "16.553.270-8", "smorales@induztek.ejemplo", "+56900000000", 1L, 3L),
+                usuario("Ricardo", "Espinoza Lagos", "13.871.905-7", "respinoza@induztek.ejemplo", "+56900000000", 1L, 4L),
+                usuario("Marcela", "Fuentes Rojas", "14.226.791-8", "mfuentes@envpacifico.ejemplo", "+56900000000", 4L, 2L),
+                usuario("Tomás", "Leiva Araya", "18.390.452-3", "tleiva@losaromos.ejemplo", "+56900000000", 7L, 2L),
+                usuario("Patricio", "Navarro Soto", "12.645.308-6", "pnavarro@cerroalto.ejemplo", "+56900000000", 6L, 2L)
+        ).forEach(this::guardarSiNoExiste);
+    }
+
+    private void guardarSiNoExiste(Usuario usuario) {
+        if (usuarioRepository.existsByCorreoIgnoreCase(usuario.getCorreo())) {
+            return;
+        }
+        if (usuarioRepository.existsByRut(usuario.getRut())) {
+            throw new IllegalStateException("El RUT de prueba ya está vinculado a otro usuario: " + usuario.getRut());
+        }
+        usuarioRepository.save(usuario);
     }
 
     private Usuario usuario(String nombre, String apellido, String rut, String correo,

@@ -7,6 +7,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.transaction.annotation.Transactional;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 @SpringBootTest(properties = {
@@ -41,5 +42,15 @@ class AuthApplicationTests {
 		credencialRepository.save(credencial);
 
 		assertTrue(credencialRepository.findByCorreo(correo).isPresent());
+	}
+
+	@Test
+	void cargaCredencialesParaUsuariosClienteDelAnexo() {
+		assertEquals(13L, credencialRepository.findByCorreo("mfuentes@envpacifico.ejemplo")
+				.orElseThrow().getUsuarioId());
+		assertEquals(14L, credencialRepository.findByCorreo("tleiva@losaromos.ejemplo")
+				.orElseThrow().getUsuarioId());
+		assertEquals(15L, credencialRepository.findByCorreo("pnavarro@cerroalto.ejemplo")
+				.orElseThrow().getUsuarioId());
 	}
 }
