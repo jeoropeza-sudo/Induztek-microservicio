@@ -32,7 +32,7 @@ class JwtAuthenticationFilterTests {
     @Test
     void permiteRutasPublicasYDocumentacionSinToken() throws Exception {
         for (String path : new String[]{
-                "/api/auth/login", "/api/auth/olvide", "/v3/api-docs", "/swagger-ui"
+                "/api/auth/login", "/api/auth/olvide", "/v3/api-docs", "/swagger-ui", "/swagger-ui.html"
         }) {
             MockHttpServletRequest request = request("GET", path);
             MockHttpServletResponse response = new MockHttpServletResponse();

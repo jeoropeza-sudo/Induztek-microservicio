@@ -3,4 +3,6 @@ eureka:
     service-url:
       defaultZone: http://eureka-server:8761/eureka/
   instance:
-    prefer-ip-address: true
+    prefer-ip-address: false
+    hostname: api-gateway
+    instance-id: api-gateway:${spring.application.name}:${server.port}

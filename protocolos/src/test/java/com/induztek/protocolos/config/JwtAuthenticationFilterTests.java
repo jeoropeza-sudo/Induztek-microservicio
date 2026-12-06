@@ -31,7 +31,7 @@ class JwtAuthenticationFilterTests {
 
     @Test
     void omiteSwaggerYOpenApiYRechazaFaltaDeBearer() throws Exception {
-        for (String path : new String[]{"/swagger-ui", "/swagger-ui/index.html", "/v3/api-docs"}) {
+        for (String path : new String[]{"/swagger-ui", "/swagger-ui.html", "/swagger-ui/index.html", "/v3/api-docs"}) {
             MockHttpServletResponse response = new MockHttpServletResponse();
             FilterChain chain = mock(FilterChain.class);
 

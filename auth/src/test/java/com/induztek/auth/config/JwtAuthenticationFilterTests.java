@@ -115,7 +115,7 @@ class JwtAuthenticationFilterTests {
     void permiteRutasPublicasYDocumentacionSinToken() throws Exception {
         for (String path : new String[]{
                 "/api/auth/login", "/api/auth/olvide", "/api/auth/restablecer",
-                "/v3/api-docs", "/v3/api-docs/auth", "/swagger-ui"
+                "/v3/api-docs", "/v3/api-docs/auth", "/swagger-ui", "/swagger-ui.html"
         }) {
             MockHttpServletRequest request = request("POST", path);
             MockHttpServletResponse response = new MockHttpServletResponse();

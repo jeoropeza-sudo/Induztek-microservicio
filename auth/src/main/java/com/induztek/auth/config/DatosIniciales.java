@@ -18,15 +18,6 @@ public class DatosIniciales implements CommandLineRunner {
 
     @Override
     public void run(String... args) {
-        if (credencialRepository.count() == 0) {
-            credencialRepository.saveAll(List.of(
-                    credencial(1L, "tecnico@gmail.com"),
-                    credencial(2L, "cliente@gmail.com"),
-                    credencial(3L, "cliente2@gmail.com"),
-                    credencial(4L, "ingenieria@gmail.com"),
-                    credencial(5L, "jefatura@gmail.com")
-            ));
-        }
         List.of(
                 credencial(6L, "mgodoy@induztek.ejemplo"),
                 credencial(7L, "jtapia@induztek.ejemplo"),

@@ -53,4 +53,13 @@ class AuthApplicationTests {
 		assertEquals(15L, credencialRepository.findByCorreo("pnavarro@cerroalto.ejemplo")
 				.orElseThrow().getUsuarioId());
 	}
+
+	@Test
+	void noCargaLasCredencialesDemoRetiradas() {
+		assertTrue(credencialRepository.findByCorreo("tecnico@gmail.com").isEmpty());
+		assertTrue(credencialRepository.findByCorreo("cliente@gmail.com").isEmpty());
+		assertTrue(credencialRepository.findByCorreo("cliente2@gmail.com").isEmpty());
+		assertTrue(credencialRepository.findByCorreo("ingenieria@gmail.com").isEmpty());
+		assertTrue(credencialRepository.findByCorreo("jefatura@gmail.com").isEmpty());
+	}
 }

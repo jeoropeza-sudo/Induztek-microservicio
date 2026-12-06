@@ -42,7 +42,7 @@ public class JwtAuthenticationFilter implements GlobalFilter, Ordered {
         String path = request.getURI().getPath();
 
         // 1. Omitir validación para endpoints públicos y documentación Swagger
-        if (isPublicEndpoint(path) || path.startsWith("/swagger-ui/") || path.startsWith("/v3/api-docs/")) {
+        if (isPublicEndpoint(path) || isDocumentationPath(path)) {
             return chain.filter(exchange);
         }
 
@@ -97,6 +97,14 @@ public class JwtAuthenticationFilter implements GlobalFilter, Ordered {
 
     private boolean isPublicEndpoint(String path) {
         return PUBLIC_ENDPOINTS.contains(path);
+    }
+
+    private boolean isDocumentationPath(String path) {
+        return path.equals("/swagger-ui")
+                || path.equals("/swagger-ui.html")
+                || path.startsWith("/swagger-ui/")
+                || path.equals("/v3/api-docs")
+                || path.startsWith("/v3/api-docs/");
     }
 
     private boolean isAuthorized(HttpMethod method, String path, Long rolId) {

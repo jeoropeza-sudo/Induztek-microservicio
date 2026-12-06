@@ -25,7 +25,7 @@ services:
     environment:
       SPRING_PROFILES_ACTIVE: docker
     ports:
-      - "8761:8761"
+      - "127.0.0.1:8761:8761"
     restart: unless-stopped
 
   auth:
