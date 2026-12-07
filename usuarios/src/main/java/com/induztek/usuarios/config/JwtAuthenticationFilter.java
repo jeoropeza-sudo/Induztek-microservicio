@@ -109,8 +109,11 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
             }
 
             Long roleId = roleClaim.longValue();
+            boolean consultaPerfilPropioPrimerIngreso = HttpMethod.GET.matches(request.getMethod())
+                    && path.equals("/api/usuarios/" + subject);
             if (Boolean.TRUE.equals(claims.get("primerIngreso", Boolean.class))
-                    && !("/api/auth/configurar".equals(path) && HttpMethod.POST.matches(request.getMethod()))) {
+                    && !("/api/auth/configurar".equals(path) && HttpMethod.POST.matches(request.getMethod()))
+                    && !consultaPerfilPropioPrimerIngreso) {
                 responder(response, HttpServletResponse.SC_FORBIDDEN, "Debes cambiar la contraseña antes de continuar");
                 return;
             }

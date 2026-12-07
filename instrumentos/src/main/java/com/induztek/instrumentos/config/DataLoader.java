@@ -20,55 +20,59 @@ public class DataLoader implements CommandLineRunner {
 
     @Override
     public void run(String... args) {
-        List<Instrumento> instrumentos;
-        if (instrumentoRepository.count() == 0) {
-            instrumentos = List.of(
-                    instrumento("Megger MIT525", "MIT-0045821", "Megger", "MIT525", "AISLACION"),
-                    instrumento("Megger MIT1025", "MIT-0071233", "Megger", "MIT1025", "AISLACION"),
-                    instrumento("TTR Megger MTO330", "TTR-330-119", "Megger", "MTO330", "TTR"),
-                    instrumento("Microhmímetro Megger DLRO10", "DLRO-10-071", "Megger", "DLRO10", "DEVANADOS"),
-                    instrumento("Test set relé Omicron CMC", "CMC-356-004", "OMICRON", "CMC356", "RELE")
-            );
-            instrumentos = instrumentoRepository.saveAll(instrumentos);
-        } else {
-            List<String> seriesDemo = List.of(
-                    "MIT-0045821", "MIT-0071233", "TTR-330-119", "DLRO-10-071", "CMC-356-004"
-            );
-            instrumentos = instrumentoRepository.findAll().stream()
-                    .filter(instrumento -> seriesDemo.contains(instrumento.getNumeroSerie()))
-                    .toList();
-        }
+        List<InstrumentoDatos> ejemplos = List.of(
+                new InstrumentoDatos("Megóhmetro 5 kV", "Megger", "MIT525", "MIT-0045821",
+                        "AISLACION", "MIT-0045821", LocalDate.of(2026, 3, 15),
+                        LocalDate.of(2027, 3, 15), false),
+                new InstrumentoDatos("Megóhmetro 10 kV", "Megger", "MIT1025", "MIT-0071233",
+                        "AISLACION", "MIT-0071233", LocalDate.of(2025, 10, 10),
+                        LocalDate.of(2026, 10, 10), false),
+                new InstrumentoDatos("Medidor de relación (TTR)", "Megger", "TTR300", "TTR-30044",
+                        "TTR", "TTR-330-119", LocalDate.of(2026, 6, 2),
+                        LocalDate.of(2027, 6, 2), false),
+                new InstrumentoDatos("Micro-ohmímetro", "Megger", "DLRO10X", "DLR-10882",
+                        "DEVANADOS", "DLRO-10-071", LocalDate.of(2025, 8, 20),
+                        LocalDate.of(2026, 8, 20), true),
+                new InstrumentoDatos("Equipo de inyección secundaria", "Omicron", "CMC 356", "CMC-HB411",
+                        "RELE", "CMC-356-004", LocalDate.of(2026, 1, 5),
+                        LocalDate.of(2027, 1, 5), false)
+        );
 
-        LocalDate hoy = LocalDate.now();
-        for (Instrumento instrumento : instrumentos) {
-            if (calibracionRepository
+        for (InstrumentoDatos datos : ejemplos) {
+            Instrumento instrumento = instrumentoRepository.findByNumeroSerieIgnoreCase(datos.numeroSerie())
+                    .or(() -> instrumentoRepository.findByNumeroSerieIgnoreCase(datos.serieAnterior()))
+                    .orElseGet(Instrumento::new);
+            instrumento.setNombre(datos.nombre());
+            instrumento.setMarca(datos.marca());
+            instrumento.setModelo(datos.modelo());
+            instrumento.setNumeroSerie(datos.numeroSerie());
+            instrumento.setTipoPrueba(datos.tipoPrueba());
+            instrumento.setActivo(true);
+            instrumento.setBloqueadoPorVencimiento(datos.vencido());
+            instrumento = instrumentoRepository.save(instrumento);
+
+            Calibracion calibracion = calibracionRepository
                     .findFirstByIdInstrumentoOrderByFechaVencimientoDesc(instrumento.getIdInstrumento())
-                    .isEmpty()) {
-                calibracionRepository.save(Calibracion.builder()
-                        .idInstrumento(instrumento.getIdInstrumento())
-                        .fechaCalibracion(hoy.minusMonths(6))
-                        .fechaVencimiento(hoy.plusYears(1))
-                        .laboratorio("Laboratorio Induztek")
-                        .certificado("CERT-" + instrumento.getNumeroSerie())
-                        .build());
-            }
+                    .orElseGet(Calibracion::new);
+            calibracion.setIdInstrumento(instrumento.getIdInstrumento());
+            calibracion.setFechaCalibracion(datos.fechaCalibracion());
+            calibracion.setFechaVencimiento(datos.fechaVencimiento());
+            calibracion.setLaboratorio(null);
+            calibracion.setCertificado(null);
+            calibracionRepository.save(calibracion);
         }
     }
 
-    private Instrumento instrumento(
+    private record InstrumentoDatos(
             String nombre,
-            String numeroSerie,
             String marca,
             String modelo,
-            String tipoPrueba
+            String numeroSerie,
+            String tipoPrueba,
+            String serieAnterior,
+            LocalDate fechaCalibracion,
+            LocalDate fechaVencimiento,
+            boolean vencido
     ) {
-        return Instrumento.builder()
-                .nombre(nombre)
-                .numeroSerie(numeroSerie)
-                .marca(marca)
-                .modelo(modelo)
-                .tipoPrueba(tipoPrueba)
-                .activo(true)
-                .build();
     }
 }

@@ -125,6 +125,7 @@ public class VisitaService {
         existente.setFechaVisita(datos.getFechaVisita());
         existente.setIdInstalacion(datos.getIdInstalacion());
         existente.setIdTecnico(datos.getIdTecnico());
+        existente.setIdIngeniero(datos.getIdIngeniero());
         existente.setTipoVisita(datos.getTipoVisita().trim().toUpperCase());
         existente.setDescripcionMantenimiento(datos.getDescripcionMantenimiento());
         existente.setTemperaturaC(datos.getTemperaturaC());
@@ -132,6 +133,7 @@ public class VisitaService {
         existente.setReceptorNombre(datos.getReceptorNombre());
         existente.setReceptorRut(datos.getReceptorRut());
         existente.setReceptorCargo(datos.getReceptorCargo());
+        existente.setFechaHoraRecepcion(datos.getFechaHoraRecepcion());
         existente.setMotivoNoRealizada(datos.getMotivoNoRealizada());
         existente.setUpdatedAt(LocalDateTime.now());
         return visitaRepository.save(existente);
@@ -201,6 +203,7 @@ public class VisitaService {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "La visita debe incluir al menos un equipo");
         }
         visita.setEstado("CERRADA");
+        visita.setFechaCierre(LocalDateTime.now());
         visita.setUpdatedAt(LocalDateTime.now());
         return visitaRepository.save(visita);
     }
@@ -216,6 +219,7 @@ public class VisitaService {
         visita.setReceptorNombre(datos.nombre().trim());
         visita.setReceptorRut(datos.rut().trim());
         visita.setReceptorCargo(datos.cargo().trim());
+        visita.setFechaHoraRecepcion(LocalDateTime.now());
         visita.setFirmaReceptor(datos.firma());
         visita.setUpdatedAt(LocalDateTime.now());
         return visitaRepository.save(visita);

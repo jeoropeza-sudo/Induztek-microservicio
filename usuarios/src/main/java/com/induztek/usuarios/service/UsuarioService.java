@@ -329,7 +329,8 @@ public class UsuarioService {
                 usuario.isDebeCambiarClave(),
                 avatarRepository.existsById(usuario.getId())
                         ? "/api/usuarios/" + usuario.getId() + "/avatar"
-                        : null
+                        : null,
+                usuario.getCargo()
         );
     }
 

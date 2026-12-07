@@ -70,8 +70,11 @@ public class JwtAuthenticationFilter implements GlobalFilter, Ordered {
             Long rolId = rolNumber.longValue();
 
             Boolean primerIngreso = claims.get("primerIngreso", Boolean.class);
+            boolean consultaPerfilPropioPrimerIngreso = HttpMethod.GET.equals(request.getMethod())
+                    && path.equals("/api/usuarios/" + usuarioId);
             if (Boolean.TRUE.equals(primerIngreso)
-                    && !("/api/auth/configurar".equals(path) && HttpMethod.POST.equals(request.getMethod()))) {
+                    && !("/api/auth/configurar".equals(path) && HttpMethod.POST.equals(request.getMethod()))
+                    && !consultaPerfilPropioPrimerIngreso) {
                 return onError(exchange, "Debes cambiar la contraseña antes de continuar", HttpStatus.FORBIDDEN);
             }
 

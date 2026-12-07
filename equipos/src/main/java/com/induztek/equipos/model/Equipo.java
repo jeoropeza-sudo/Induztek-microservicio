@@ -2,7 +2,6 @@ package com.induztek.equipos.model;
 
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotNull;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -66,6 +65,18 @@ public class Equipo {
     @Column(name = "resistencia_contacto_max_uohm")
     private Double resistenciaContactoMaxUohm;
 
+    @Column(name = "corriente_nominal_a")
+    private Double corrienteNominalA;
+
+    @Column(name = "seccion_mm2")
+    private Double seccionMm2;
+
+    @Column(name = "longitud_m")
+    private Double longitudM;
+
+    @Column(columnDefinition = "TEXT")
+    private String observaciones;
+
     private String instalacion;
 
     @Column(name = "id_instalacion")
@@ -74,6 +85,5 @@ public class Equipo {
     private Double latitud;
     private Double longitud;
 
-    @NotNull(message = "El ID del cliente es obligatorio")
     private Long idCliente;
 }

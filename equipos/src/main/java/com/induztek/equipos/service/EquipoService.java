@@ -115,6 +115,10 @@ public class EquipoService {
             existente.setPosicionTap(datos.getPosicionTap());
             existente.setGrupoConexion(datos.getGrupoConexion());
             existente.setResistenciaContactoMaxUohm(datos.getResistenciaContactoMaxUohm());
+            existente.setCorrienteNominalA(datos.getCorrienteNominalA());
+            existente.setSeccionMm2(datos.getSeccionMm2());
+            existente.setLongitudM(datos.getLongitudM());
+            existente.setObservaciones(datos.getObservaciones());
             existente.setInstalacion(datos.getInstalacion());
             existente.setIdInstalacion(datos.getIdInstalacion());
             existente.setDireccion(datos.getDireccion());
@@ -173,8 +177,11 @@ public class EquipoService {
                 .filter(com.induztek.equipos.model.Instalacion::isActiva)
                 .orElseThrow(() -> new IllegalArgumentException("La instalación no existe o está inactiva"));
         accesoService.validarInstalacion(equipo.getIdInstalacion());
-        if (!instalacion.getIdUsuarioCliente().equals(equipo.getIdCliente())) {
+        if (!java.util.Objects.equals(instalacion.getIdUsuarioCliente(), equipo.getIdCliente())) {
             throw new IllegalArgumentException("El cliente del equipo no coincide con la instalación");
+        }
+        if (equipo.getIdCliente() == null) {
+            return;
         }
         UsuarioClient.UsuarioReferencia cliente = usuarioClient.obtener(equipo.getIdCliente());
         if (cliente == null || !cliente.activo() || !Long.valueOf(2L).equals(cliente.rolId())) {
@@ -208,6 +215,10 @@ public class EquipoService {
         copia.setPosicionTap(equipo.getPosicionTap());
         copia.setGrupoConexion(equipo.getGrupoConexion());
         copia.setResistenciaContactoMaxUohm(equipo.getResistenciaContactoMaxUohm());
+        copia.setCorrienteNominalA(equipo.getCorrienteNominalA());
+        copia.setSeccionMm2(equipo.getSeccionMm2());
+        copia.setLongitudM(equipo.getLongitudM());
+        copia.setObservaciones(equipo.getObservaciones());
         copia.setInstalacion(equipo.getInstalacion());
         copia.setIdInstalacion(equipo.getIdInstalacion());
         copia.setDireccion(equipo.getDireccion());
@@ -251,9 +262,6 @@ public class EquipoService {
         }
         if (equipo.getIdInstalacion() == null) {
             throw new IllegalArgumentException("El ID de la instalación es obligatorio");
-        }
-        if (equipo.getIdCliente() == null) {
-            throw new IllegalArgumentException("El ID del cliente es obligatorio");
         }
         if (!vacio(equipo.getAnoFabricacion())) {
             try {

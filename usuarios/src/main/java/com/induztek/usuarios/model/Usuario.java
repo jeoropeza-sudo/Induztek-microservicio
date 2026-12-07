@@ -40,6 +40,9 @@ public class Usuario {
     @Column(nullable = false, length = 12)
     private String telefono;
 
+    @Column(length = 100)
+    private String cargo;
+
     @Column(name = "empresa_id")
     private Long empresaId;
 

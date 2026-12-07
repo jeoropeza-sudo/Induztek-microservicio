@@ -88,6 +88,9 @@ public class InstalacionService {
         }
         existente.setNombre(datos.getNombre().trim());
         existente.setDireccion(datos.getDireccion());
+        existente.setComuna(datos.getComuna());
+        existente.setRegion(datos.getRegion());
+        existente.setObservacionesAcceso(datos.getObservacionesAcceso());
         Instalacion guardada = instalacionRepository.save(existente);
         historialService.registrar("INSTALACION", id, "CAMBIO", antes, guardada);
         return guardada;
@@ -202,6 +205,9 @@ public class InstalacionService {
                 .idUsuarioCliente(instalacion.getIdUsuarioCliente())
                 .nombre(instalacion.getNombre())
                 .direccion(instalacion.getDireccion())
+                .comuna(instalacion.getComuna())
+                .region(instalacion.getRegion())
+                .observacionesAcceso(instalacion.getObservacionesAcceso())
                 .activa(instalacion.isActiva())
                 .build();
     }

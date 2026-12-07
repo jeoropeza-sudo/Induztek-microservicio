@@ -141,6 +141,14 @@ class JwtAuthenticationFilterTests {
     }
 
     @Test
+    void permiteSoloConsultarElPerfilPropioDurantePrimerIngreso() throws Exception {
+        assertFirstLoginRequest("GET", "/api/usuarios/42", 2, 200);
+        assertFirstLoginRequest("GET", "/api/usuarios/43", 2, 403);
+        assertFirstLoginRequest("GET", "/api/usuarios", 2, 403);
+        assertFirstLoginRequest("PATCH", "/api/usuarios/42/perfil", 2, 403);
+    }
+
+    @Test
     void limitaEscriturasPorRolYPermiteLecturasDeCliente() throws Exception {
         assertUserAllowed("GET", "/api/usuarios", 2, 200);
         assertUserAllowed("POST", "/api/usuarios", 2, 403);
@@ -154,6 +162,23 @@ class JwtAuthenticationFilterTests {
     private void assertUserAllowed(String method, String path, int role, int expectedStatus) throws Exception {
         MockHttpServletRequest request = request(method, path);
         request.addHeader("Authorization", "Bearer " + userToken(role, false));
+        MockHttpServletResponse response = new MockHttpServletResponse();
+        FilterChain chain = mock(FilterChain.class);
+
+        filter.doFilter(request, response, chain);
+
+        assertEquals(expectedStatus, response.getStatus());
+        if (expectedStatus == 200) {
+            assertEquals(42L, request.getAttribute("actorId"));
+            verify(chain).doFilter(request, response);
+        } else {
+            verifyNoInteractions(chain);
+        }
+    }
+
+    private void assertFirstLoginRequest(String method, String path, int role, int expectedStatus) throws Exception {
+        MockHttpServletRequest request = request(method, path);
+        request.addHeader("Authorization", "Bearer " + userToken(role, true));
         MockHttpServletResponse response = new MockHttpServletResponse();
         FilterChain chain = mock(FilterChain.class);
 

@@ -18,6 +18,9 @@ public class Protocolo {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long idProtocolo;
 
+    @Column(name = "numero_protocolo", unique = true, length = 50)
+    private String numeroProtocolo;
+
     @Column(name = "id_visita")
     private Long idVisita;
 
@@ -32,6 +35,12 @@ public class Protocolo {
 
     @NotNull(message = "La fecha y hora son obligatorias")
     private Long fechaHora;
+
+    @Column(name = "temperatura_c")
+    private Double temperaturaC;
+
+    @Column(name = "humedad_pct")
+    private Double humedadPct;
 
     @NotBlank(message = "El tipo de prueba es obligatorio")
     private String tipoPrueba;

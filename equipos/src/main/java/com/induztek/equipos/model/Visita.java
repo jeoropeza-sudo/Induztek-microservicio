@@ -49,6 +49,9 @@ public class Visita {
     @Column(name = "id_tecnico", nullable = false)
     private Long idTecnico;
 
+    @Column(name = "id_ingeniero")
+    private Long idIngeniero;
+
     @NotBlank
     @Column(name = "tipo_visita", nullable = false, length = 50)
     private String tipoVisita;
@@ -67,6 +70,12 @@ public class Visita {
 
     @Column(name = "receptor_cargo", length = 100)
     private String receptorCargo;
+
+    @Column(name = "fecha_hora_recepcion")
+    private LocalDateTime fechaHoraRecepcion;
+
+    @Column(name = "fecha_cierre")
+    private LocalDateTime fechaCierre;
 
     @Lob
     @Column(name = "firma_receptor", columnDefinition = "LONGBLOB")

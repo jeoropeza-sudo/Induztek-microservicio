@@ -1,12 +1,18 @@
 package com.induztek.equipos;
 
 import com.induztek.equipos.model.Equipo;
+import com.induztek.equipos.config.DataLoader;
 import com.induztek.equipos.repository.EquipoRepository;
+import com.induztek.equipos.repository.InstalacionRepository;
+import com.induztek.equipos.repository.VisitaEquipoRepository;
+import com.induztek.equipos.repository.VisitaRepository;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.transaction.annotation.Transactional;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 @SpringBootTest(properties = {
@@ -23,8 +29,40 @@ class EquiposApplicationTests {
 	@Autowired
 	private EquipoRepository equipoRepository;
 
+	@Autowired
+	private InstalacionRepository instalacionRepository;
+
+	@Autowired
+	private VisitaRepository visitaRepository;
+
+	@Autowired
+	private VisitaEquipoRepository visitaEquipoRepository;
+
+	@Autowired
+	private DataLoader dataLoader;
+
 	@Test
 	void contextLoads() {
+	}
+
+	@Test
+	void cargaDatosDelAnexoDeFormaCompletaEIdempotente() {
+		assertEquals(9, instalacionRepository.count());
+		assertEquals(12, equipoRepository.count());
+		assertEquals(2, visitaRepository.count());
+		assertEquals(3, visitaEquipoRepository.count());
+
+		Equipo cable = equipoRepository.findByIdInstalacionAndTagIgnoreCase(9L, "CAB-MT-02").orElseThrow();
+		assertEquals(240.0, cable.getSeccionMm2());
+		assertEquals(180.0, cable.getLongitudM());
+		assertNull(cable.getIdCliente());
+
+		dataLoader.run();
+
+		assertEquals(9, instalacionRepository.count());
+		assertEquals(12, equipoRepository.count());
+		assertEquals(2, visitaRepository.count());
+		assertEquals(3, visitaEquipoRepository.count());
 	}
 
 	@Test

@@ -31,8 +31,7 @@ public class Instalacion {
     @Column(name = "id_empresa", nullable = false)
     private Long idEmpresa;
 
-    @NotNull(message = "El ID del usuario cliente es obligatorio")
-    @Column(name = "id_usuario_cliente", nullable = false)
+    @Column(name = "id_usuario_cliente")
     private Long idUsuarioCliente;
 
     @NotBlank(message = "El nombre de la instalación es obligatorio")
@@ -41,6 +40,15 @@ public class Instalacion {
 
     @Column(length = 200)
     private String direccion;
+
+    @Column(length = 100)
+    private String comuna;
+
+    @Column(length = 100)
+    private String region;
+
+    @Column(name = "observaciones_acceso", columnDefinition = "TEXT")
+    private String observacionesAcceso;
 
     @Column(nullable = false)
     @Builder.Default

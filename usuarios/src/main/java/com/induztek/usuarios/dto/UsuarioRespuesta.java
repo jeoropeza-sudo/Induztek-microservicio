@@ -13,6 +13,7 @@ public record UsuarioRespuesta(
         String rolNombre,
         boolean activo,
         boolean debeCambiarClave,
-        String avatarUrl
+        String avatarUrl,
+        String cargo
 ) {
 }

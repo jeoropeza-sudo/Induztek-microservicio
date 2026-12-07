@@ -44,14 +44,20 @@ public class DatosIniciales implements CommandLineRunner {
                 usuario("Andrea", "Contreras Silva", "15.906.334-8", "acontreras@induztek.ejemplo", "+56900000000", 1L, 3L),
                 usuario("Sebastián", "Morales Gutiérrez", "16.553.270-8", "smorales@induztek.ejemplo", "+56900000000", 1L, 3L),
                 usuario("Ricardo", "Espinoza Lagos", "13.871.905-7", "respinoza@induztek.ejemplo", "+56900000000", 1L, 4L),
-                usuario("Marcela", "Fuentes Rojas", "14.226.791-8", "mfuentes@envpacifico.ejemplo", "+56900000000", 4L, 2L),
-                usuario("Tomás", "Leiva Araya", "18.390.452-3", "tleiva@losaromos.ejemplo", "+56900000000", 7L, 2L),
-                usuario("Patricio", "Navarro Soto", "12.645.308-6", "pnavarro@cerroalto.ejemplo", "+56900000000", 6L, 2L)
+                usuario("Marcela", "Fuentes Rojas", "14.226.791-8", "mfuentes@envpacifico.ejemplo", "+56900000000", 4L, 2L, "Jefa de Mantenimiento"),
+                usuario("Tomás", "Leiva Araya", "18.390.452-3", "tleiva@losaromos.ejemplo", "+56900000000", 7L, 2L, "Supervisor Eléctrico"),
+                usuario("Patricio", "Navarro Soto", "12.645.308-6", "pnavarro@cerroalto.ejemplo", "+56900000000", 6L, 2L, "Jefe de Mantenimiento Eléctrico")
         ).forEach(this::guardarSiNoExiste);
     }
 
     private void guardarSiNoExiste(Usuario usuario) {
-        if (usuarioRepository.existsByCorreoIgnoreCase(usuario.getCorreo())) {
+        var existente = usuarioRepository.findByCorreoIgnoreCase(usuario.getCorreo());
+        if (existente.isPresent()) {
+            Usuario guardado = existente.get();
+            if (usuario.getCargo() != null && !usuario.getCargo().equals(guardado.getCargo())) {
+                guardado.setCargo(usuario.getCargo());
+                usuarioRepository.save(guardado);
+            }
             return;
         }
         if (usuarioRepository.existsByRut(usuario.getRut())) {
@@ -62,12 +68,18 @@ public class DatosIniciales implements CommandLineRunner {
 
     private Usuario usuario(String nombre, String apellido, String rut, String correo,
                             String telefono, Long empresaId, Long rolId) {
+        return usuario(nombre, apellido, rut, correo, telefono, empresaId, rolId, null);
+    }
+
+    private Usuario usuario(String nombre, String apellido, String rut, String correo,
+                            String telefono, Long empresaId, Long rolId, String cargo) {
         return Usuario.builder()
                 .nombre(nombre)
                 .apellido(apellido)
                 .rut(rut)
                 .correo(correo)
                 .telefono(telefono)
+                .cargo(cargo)
                 .empresaId(empresaId)
                 .rolId(rolId)
                 .build();
