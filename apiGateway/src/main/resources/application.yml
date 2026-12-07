@@ -7,6 +7,87 @@ jwt:
 spring:
   application:
     name: api-gateway
+  cloud:
+    gateway:
+      server:
+        webflux:
+          routes:
+            - id: ruta-auth
+              uri: lb://AUTH
+              predicates:
+                - Path=/api/auth,/api/auth/**
+            - id: ruta-roles
+              uri: lb://USUARIOS
+              predicates:
+                - Path=/api/roles,/api/roles/**
+            - id: ruta-usuarios
+              uri: lb://USUARIOS
+              predicates:
+                - Path=/api/usuarios,/api/usuarios/**
+            - id: ruta-empresas
+              uri: lb://EMPRESAS
+              predicates:
+                - Path=/api/empresas,/api/empresas/**
+            - id: ruta-equipos
+              uri: lb://EQUIPOS
+              predicates:
+                - Path=/api/equipos,/api/equipos/**
+            - id: ruta-instalaciones
+              uri: lb://EQUIPOS
+              predicates:
+                - Path=/api/instalaciones,/api/instalaciones/**
+            - id: ruta-asignaciones
+              uri: lb://EQUIPOS
+              predicates:
+                - Path=/api/asignaciones,/api/asignaciones/**
+            - id: ruta-instrumentos
+              uri: lb://INSTRUMENTOS
+              predicates:
+                - Path=/api/instrumentos,/api/instrumentos/**
+            - id: ruta-visitas
+              uri: lb://EQUIPOS
+              predicates:
+                - Path=/api/visitas,/api/visitas/**
+            - id: ruta-protocolos
+              uri: lb://PROTOCOLOS
+              predicates:
+                - Path=/api/protocolos,/api/protocolos/**
+            - id: docs-auth
+              uri: lb://AUTH
+              predicates:
+                - Path=/v3/api-docs/auth
+              filters:
+                - RewritePath=/v3/api-docs/auth, /v3/api-docs
+            - id: docs-usuarios
+              uri: lb://USUARIOS
+              predicates:
+                - Path=/v3/api-docs/usuarios
+              filters:
+                - RewritePath=/v3/api-docs/usuarios, /v3/api-docs
+            - id: docs-empresas
+              uri: lb://EMPRESAS
+              predicates:
+                - Path=/v3/api-docs/empresas
+              filters:
+                - RewritePath=/v3/api-docs/empresas, /v3/api-docs
+            - id: docs-equipos
+              uri: lb://EQUIPOS
+              predicates:
+                - Path=/v3/api-docs/equipos
+              filters:
+                - RewritePath=/v3/api-docs/equipos, /v3/api-docs
+            - id: docs-instrumentos
+              uri: lb://INSTRUMENTOS
+              predicates:
+                - Path=/v3/api-docs/instrumentos
+              filters:
+                - RewritePath=/v3/api-docs/instrumentos, /v3/api-docs
+            - id: docs-protocolos
+              uri: lb://PROTOCOLOS
+              predicates:
+                - Path=/v3/api-docs/protocolos
+              filters:
+                - RewritePath=/v3/api-docs/protocolos, /v3/api-docs
 
 springdoc:
   swagger-ui:
@@ -24,105 +105,6 @@ springdoc:
       - name: Protocolos
         url: /v3/api-docs/protocolos
     urls-primary-name: Usuarios y roles
-
-  cloud:
-    gateway:
-      server:
-        webflux:
-          routes:
-
-            - id: ruta-auth
-              uri: lb://AUTH
-              predicates:
-                - Path=/api/auth,/api/auth/**
-
-            - id: ruta-roles
-              uri: lb://USUARIOS
-              predicates:
-                - Path=/api/roles,/api/roles/**
-
-            - id: ruta-usuarios
-              uri: lb://USUARIOS
-              predicates:
-                - Path=/api/usuarios,/api/usuarios/**
-
-            - id: ruta-empresas
-              uri: lb://EMPRESAS
-              predicates:
-                - Path=/api/empresas,/api/empresas/**
-
-            - id: ruta-equipos
-              uri: lb://EQUIPOS
-              predicates:
-                - Path=/api/equipos,/api/equipos/**
-
-            - id: ruta-instalaciones
-              uri: lb://EQUIPOS
-              predicates:
-                - Path=/api/instalaciones,/api/instalaciones/**
-
-            - id: ruta-asignaciones
-              uri: lb://EQUIPOS
-              predicates:
-                - Path=/api/asignaciones,/api/asignaciones/**
-
-            - id: ruta-instrumentos
-              uri: lb://INSTRUMENTOS
-              predicates:
-                - Path=/api/instrumentos,/api/instrumentos/**
-
-            - id: ruta-visitas
-              uri: lb://EQUIPOS
-              predicates:
-                - Path=/api/visitas,/api/visitas/**
-
-            - id: ruta-protocolos
-              uri: lb://PROTOCOLOS
-              predicates:
-                - Path=/api/protocolos,/api/protocolos/**
-
-            - id: docs-auth
-              uri: lb://AUTH
-              predicates:
-                - Path=/v3/api-docs/auth
-              filters:
-                - RewritePath=/v3/api-docs/auth, /v3/api-docs
-
-            - id: docs-usuarios
-              uri: lb://USUARIOS
-              predicates:
-                - Path=/v3/api-docs/usuarios
-              filters:
-                - RewritePath=/v3/api-docs/usuarios, /v3/api-docs
-
-            - id: docs-empresas
-              uri: lb://EMPRESAS
-              predicates:
-                - Path=/v3/api-docs/empresas
-              filters:
-                - RewritePath=/v3/api-docs/empresas, /v3/api-docs
-
-            - id: docs-equipos
-              uri: lb://EQUIPOS
-              predicates:
-                - Path=/v3/api-docs/equipos
-              filters:
-                - RewritePath=/v3/api-docs/equipos, /v3/api-docs
-
-            - id: docs-instrumentos
-              uri: lb://INSTRUMENTOS
-              predicates:
-                - Path=/v3/api-docs/instrumentos
-              filters:
-                - RewritePath=/v3/api-docs/instrumentos, /v3/api-docs
-
-            - id: docs-protocolos
-              uri: lb://PROTOCOLOS
-              predicates:
-                - Path=/v3/api-docs/protocolos
-              filters:
-                - RewritePath=/v3/api-docs/protocolos, /v3/api-docs
-
 eureka:
   client:
     register-with-eureka: true
