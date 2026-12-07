@@ -82,7 +82,8 @@ class JwtAuthenticationFilterTests {
 
         filter.filter(exchange, chain).block();
 
-        assertEquals(expectedStatus, exchange.getResponse().getStatusCode());
+        assertEquals(expectedStatus == HttpStatus.OK ? null : expectedStatus,
+                exchange.getResponse().getStatusCode());
         assertEquals(expectedStatus == HttpStatus.OK, continued.get());
     }
 

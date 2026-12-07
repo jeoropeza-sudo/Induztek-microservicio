@@ -75,6 +75,27 @@ class AuthServiceTests {
     }
 
     @Test
+    void iniciarSesionConContrasenaTemporalDevuelvePrimerIngresoObligatorio() {
+        Credencial credencial = Credencial.builder()
+                .usuarioId(15L)
+                .correo("cliente@example.com")
+                .contrasena("hash-temporal")
+                .primerIngreso(true)
+                .build();
+        when(intentoAccesoRepository.findByCorreo("cliente@example.com")).thenReturn(Optional.empty());
+        when(credencialRepository.findByCorreo("cliente@example.com")).thenReturn(Optional.of(credencial));
+        when(cifradorContrasenas.matches("clave-temporal", "hash-temporal")).thenReturn(true);
+        when(usuarioClient.obtener(15L)).thenReturn(new UsuarioDto(15L, 2L, "cliente@example.com", true, true));
+        when(jwtService.crearToken(15L, 2L, true)).thenReturn("jwt-primer-ingreso");
+
+        var respuesta = authService.iniciarSesion(new DatosLogin("cliente@example.com", "clave-temporal"));
+
+        assertEquals("jwt-primer-ingreso", respuesta.token());
+        assertTrue(respuesta.primerIngreso());
+        verify(jwtService).crearToken(15L, 2L, true);
+    }
+
+    @Test
     void iniciarSesionConClaveIncorrectaRegistraFallo() {
         when(intentoAccesoRepository.findByCorreo("cliente@example.com")).thenReturn(Optional.empty());
         when(credencialRepository.findByCorreo("cliente@example.com")).thenReturn(Optional.empty());
